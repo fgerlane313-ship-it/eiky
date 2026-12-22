@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Eiky" />
+  <meta name="theme-color" content="#08080A" />
+  <title>Eiky — Entre Linhas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #08080A;
+      --bg-graphite: #131317;
+      --bg-graphite-elevated: #1B1B21;
+      --bg-greta: #1F1B16;
+      --gold: #C5A059;
+      --gold-light: #E2C68B;
+      --gold-muted: #8C6D36;
+      --gold-hairline: rgba(197, 160, 89, 0.22);
+      --gold-glow: rgba(197, 160, 89, 0.08);
+      --text-primary: #ECE7DD;
+      --text-secondary: #A39D93;
+      --text-muted: #6E6A63;
+      --danger: #B85450;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* App Container */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 560px;
+      height: 100dvh;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(197, 160, 89, 0.08), transparent 55%),
+        linear-gradient(180deg, #0A0A0D 0%, #08080A 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.03);
+      border-right: 1px solid rgba(255, 255, 255, 0.03);
+      position: relative;
+    }
+
+    /* Header */
+    .app-header {
+      flex-shrink: 0;
+      padding: calc(var(--safe-top) + 10px) 16px 12px;
+      background: rgba(12, 12, 15, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--gold-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .header-profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .avatar-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      padding: 1.5px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-muted));
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(197, 160, 89, 0.18);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: contrast(1.06) saturate(0.82);
+      display: block;
+      background: #18181D;
+    }
+
+    .header-titles {
+      min-width: 0;
+    }
+
+    .header-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-name span.subtitle-tag {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      border: 1px solid var(--gold-hairline);
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .header-scene {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-hairline);
+      background: var(--bg-graphite);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+      background: var(--bg-graphite-elevated);
+    }
+
+    .icon-btn .dot-alert {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      display: none;
+    }
+
+    .icon-btn .dot-alert.visible {
+      display: block;
+    }
+
+    /* API Setup Banner */
+    .api-banner {
+      flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(197, 160, 89, 0.14), rgba(27, 27, 33, 0.95));
+      border-bottom: 1px solid var(--gold-hairline);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-primary);
+    }
+
+    .api-banner.hidden {
+      display: none;
+    }
+
+    .api-banner button {
+      flex-shrink: 0;
+      background: var(--gold);
+      color: #08080A;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Chat Area */
+    .chat-feed {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 15px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero Card inside Chat */
+    .hero-dossier {
+      background: linear-gradient(180deg, rgba(24, 24, 29, 0.95) 0%, rgba(14, 14, 18, 0.98) 100%);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      margin-bottom: 4px;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background: #101014;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: contrast(1.08) brightness(0.88) saturate(0.72);
+      transition: transform 0.6s ease;
+    }
+
+    .hero-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 8, 10, 0.1) 0%, rgba(8, 8, 10, 0.35) 50%, rgba(14, 14, 18, 1) 100%),
+        radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.12), transparent 55%);
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-hairline);
+      color: var(--gold-light);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .hero-body {
+      padding: 4px 18px 18px;
+      margin-top: -28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-meta {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.04rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      margin: 12px 0 14px;
+      padding-left: 12px;
+      border-left: 2px solid var(--gold-muted);
+    }
+
+    .hero-traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .trait-pill {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(197, 160, 89, 0.16);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    /* Message Bubbles */
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+      animation: fadeUp 0.28s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.user {
+      align-items: flex-end;
+    }
+
+    .msg-row.ai {
+      align-items: flex-start;
+    }
+
+    .msg-sender {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 5px;
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .msg-row.ai .msg-sender {
+      color: var(--gold);
+    }
+
+    .msg-row.user .msg-sender {
+      color: var(--text-secondary);
+    }
+
+    .msg-bubble {
+      max-width: 92%;
+      padding: 13px 15px;
+      border-radius: 18px;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      word-wrap: break-word;
+      position: relative;
+    }
+
+    .msg-row.ai .msg-bubble {
+      background: linear-gradient(160deg, var(--bg-graphite-elevated) 0%, var(--bg-graphite) 100%);
+      border: 1px solid var(--gold-hairline);
+      border-top-left-radius: 4px;
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .msg-row.user .msg-bubble {
+      background: linear-gradient(160deg, #252019 0%, #191612 100%);
+      border: 1px solid rgba(197, 160, 89, 0.32);
+      border-top-right-radius: 4px;
+      color: #F4EFE6;
+    }
+
+    .msg-bubble p {
+      margin: 0 0 10px;
+    }
+
+    .msg-bubble p:last-child {
+      margin-bottom: 0;
+    }
+
+    .msg-bubble em {
+      color: #C7BFA9;
+      font-style: italic;
+    }
+
+    .msg-bubble strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .msg-bubble .dialogue-line {
+      color: #F7F3EA;
+    }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 5px;
+      padding: 0 4px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .msg-action-btn {
+      background: none;
+      border: none;
+      color: var(--gold-muted);
+      font-size: 0.69rem;
+      padding: 2px 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .msg-action-btn:hover {
+      color: var(--gold-light);
+    }
+
+    /* Typing indicator */
+    .typing-card {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-graphite);
+      border: 1px solid var(--gold-hairline);
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      width: fit-content;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .typing-card.visible {
+      display: flex;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .typing-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes pulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Composer Area */
+    .composer-wrap {
+      flex-shrink: 0;
+      background: rgba(13, 13, 17, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--gold-hairline);
+      padding: 8px 12px calc(var(--safe-bottom) + 10px);
+      z-index: 20;
+    }
+
+    .quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .quick-chips::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      flex-shrink: 0;
+      background: var(--bg-graphite);
+      border: 1px solid rgba(197, 160, 89, 0.2);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .chip-btn:active {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .composer-input {
+      flex: 1;
+      min-height: 44px;
+      max-height: 130px;
+      background: var(--bg-graphite-elevated);
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      border-radius: 16px;
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      line-height: 1.4;
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .composer-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .composer-input:focus {
+      border-color: var(--gold);
+    }
+
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-muted));
+      color: #09090B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(197, 160, 89, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .send-btn:active {
+      transform: scale(0.93);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Modals / Bottom Sheets */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      background: #111115;
+      border-top: 1px solid var(--gold-hairline);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.26s ease-out;
+      padding-bottom: var(--safe-bottom);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(35px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(197, 160, 89, 0.35);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      padding: 8px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin: 0;
+    }
+
+    .close-btn {
+      background: var(--bg-graphite-elevated);
+      border: 1px solid var(--gold-hairline);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .tabs-bar {
+      display: flex;
+      padding: 8px 14px;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      overflow-x: auto;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-glow);
+      border-color: var(--gold-hairline);
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .sheet-body {
+      padding: 16px 18px 26px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Form Controls inside Modals */
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--bg-graphite-elevated);
+      border: 1px solid rgba(197, 160, 89, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .field-textarea {
+      min-height: 86px;
+      resize: vertical;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .field-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-muted));
+      color: #09090B;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-hairline);
+      background: var(--bg-graphite);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 84, 80, 0.45);
+      background: rgba(184, 84, 80, 0.12);
+      color: #E69592;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .card-box {
+      background: var(--bg-graphite);
+      border: 1px solid rgba(197, 160, 89, 0.18);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-box h4 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    .card-box .role-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .card-box p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* Meters */
+    .meter-row {
+      margin-top: 10px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .meter-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-muted), var(--gold-light));
+      transition: width 0.4s ease;
+    }
+
+    /* Memory list */
+    .memory-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-graphite);
+      border-left: 2px solid var(--gold);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .memory-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .photo-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preset-thumb {
+      aspect-ratio: 3/4;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: #1B1B21;
+    }
+
+    .preset-thumb.selected {
+      border-color: var(--gold);
+    }
+
+    .preset-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.05) saturate(0.8);
+    }
+
+    .secret-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(197, 160, 89, 0.06);
+      border: 1px dashed var(--gold-hairline);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: #D2C3A5;
+      display: none;
+    }
+
+    .secret-box.revealed {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E1E24;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-profile" onclick="openDossier('eiky')">
+        <div class="avatar-ring">
+          <img id="headerAvatar" src="" alt="Eiky Bellini" />
+        </div>
+        <div class="header-titles">
+          <div class="header-name">
+            Eiky
+            <span class="subtitle-tag">Entre Linhas</span>
+          </div>
+          <div class="header-scene" id="headerScene">Milão • Escritório Privado</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" title="Dossiê e Memória" onclick="openDossier('memoria')" aria-label="Dossiê e Memória">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M8 7h8"/><path d="M8 11h6"/>
+          </svg>
+        </button>
+        <button class="icon-btn" title="Configurações e API" onclick="openSettings()" aria-label="Configurações">
+          <span class="dot-alert" id="apiDotAlert"></span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- API Warning Banner -->
+    <div class="api-banner" id="apiBanner">
+      <span>Conecte sua chave gratuita do Google Gemini para ativar Eiky.</span>
+      <button onclick="openSettings()">Conectar</button>
+    </div>
+
+    <!-- Main Chat Feed -->
+    <main class="chat-feed" id="chatFeed">
+      <!-- Hero Portrait Dossier -->
+      <section class="hero-dossier">
+        <div class="hero-photo-wrap">
+          <img id="heroPhoto" src="" alt="Retrato de Eiky Bellini" />
+          <div class="hero-photo-overlay"></div>
+          <div class="hero-badge">Milão • Famiglia Bellini</div>
+        </div>
+        <div class="hero-body">
+          <h1 class="hero-title">Eiky Bellini</h1>
+          <div class="hero-meta">29 anos • Herdeiro • Alfaiataria escura &amp; tatuagens discretas</div>
+          <p class="hero-quote">
+            “Palavras são baratas quando ninguém está apostando a própria pele. Diga o que veio buscar, Greta — e não me faça perder tempo.”
+          </p>
+          <div class="hero-traits">
+            <span class="trait-pill">Reservado</span>
+            <span class="trait-pill">Pragmático</span>
+            <span class="trait-pill">Observador</span>
+            <span class="trait-pill">Orgulhoso</span>
+            <span class="trait-pill">Imprevisível</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Messages rendered here -->
+      <div id="messagesContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+
+      <!-- Typing indicator -->
+      <div class="typing-card" id="typingIndicator">
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+        <span>Eiky observa em silêncio...</span>
+      </div>
+    </main>
+
+    <!-- Composer -->
+    <footer class="composer-wrap">
+      <div class="quick-chips">
+        <button class="chip-btn" type="button" onclick="insertWrapper('*', '*')">*Ação*</button>
+        <button class="chip-btn" type="button" onclick="insertWrapper('“', '”')">“Fala”</button>
+        <button class="chip-btn" type="button" onclick="insertWrapper('[Pensamento de Greta: ', ']')">[Pensamento]</button>
+        <button class="chip-btn" type="button" onclick="openDossier('greta')">Ficha de Greta</button>
+      </div>
+      <div class="composer-row">
+        <textarea
+          id="userInput"
+          class="composer-input"
+          rows="1"
+          placeholder="Escreva a fala, pensamento ou decisão de Greta..."
+          oninput="autoResizeInput(this)"
+        ></textarea>
+        <button id="sendBtn" class="send-btn" type="button" onclick="handleSend()" aria-label="Enviar mensagem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dossier & Memory Sheet -->
+  <div class="sheet-backdrop" id="dossierModal" onclick="backdropClose(event, 'dossierModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Entre Linhas • Dossiê</h2>
+        <button class="close-btn" onclick="closeModal('dossierModal')">Fechar</button>
+      </div>
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="eiky" onclick="switchTab('eiky')">Eiky &amp; Cena</button>
+        <button class="tab-btn" data-tab="greta" onclick="switchTab('greta')">Greta (Você)</button>
+        <button class="tab-btn" data-tab="memoria" onclick="switchTab('memoria')">Memória</button>
+        <button class="tab-btn" data-tab="famiglia" onclick="switchTab('famiglia')">Famiglia</button>
+      </div>
+      <div class="sheet-body">
+        <!-- Tab: Eiky -->
+        <div class="tab-pane active" id="tab-eiky">
+          <div class="card-box">
+            <h4>Estado da Cena Atual</h4>
+            <span class="role-tag" id="dossierSceneText">Milão • Escritório Privado</span>
+            <p id="dossierMoodText">Postura de Eiky: Calculista e distante</p>
+            <div class="meter-row">
+              <div class="meter-head"><span>Tensão na Sala</span><span id="tensionVal">68%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="tensionBar" style="width:68%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-head"><span>Confiança em Greta</span><span id="trustVal">18%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="trustBar" style="width:18%"></div></div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <h4>Perfil Psicológico &amp; Aparência</h4>
+            <span class="role-tag">29 anos • Italiano • Herdeiro</span>
+            <p>
+              Cabelos escuros bem cortados, maxilar marcado, olhar atento que raramente pisca primeiro. Veste alfaiataria italiana escura impecável. Sob o tecido — visível apenas quando dobra os punhos ou desabotoa o colarinho — carrega tatuagens discretas em tinta preta fina: algarismos romanos na clavícula e um traço geométrico discreto no antebraço esquerdo. Não busca agradar, raramente concorda de imediato e observa contradições antes de agir.
+            </p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Fotografia de Eiky (Presets ou Galeria do iPhone)</label>
+            <div class="photo-presets" id="photoPresets"></div>
+            <div style="margin-top:10px; display:flex; gap:8px;">
+              <label class="btn-outline" style="text-align:center; display:block;">
+                Enviar foto do iPhone
+                <input type="file" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Greta -->
+        <div class="tab-pane" id="tab-greta">
+          <p class="field-hint" style="margin-top:0; margin-bottom:14px;">
+            Você controla 100% de Greta. A IA usará essas informações apenas como contexto do que Eiky e os outros personagens percebem ou sabem sobre você — nunca para decidir suas falas ou emoções.
+          </p>
+          <div class="field-group">
+            <label class="field-label">Nome e Idade</label>
+            <input id="gretaName" class="field-input" type="text" placeholder="Ex: Greta Moretti, 26 anos" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Aparência &amp; Presença</label>
+            <textarea id="gretaAppearance" class="field-textarea" placeholder="Como Greta se veste, expressão, detalhes marcantes..."></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Posição na História / Motivo de estar ali</label>
+            <textarea id="gretaBackstory" class="field-textarea" placeholder="Ex: Filha de um ex-advogado endividado com os Bellini; foi chamada a Milão sob termos pouco claros..."></textarea>
+          </div>
+          <button class="btn-gold" onclick="saveGretaProfile()">Salvar Ficha de Greta</button>
+        </div>
+
+        <!-- Tab: Memória -->
+        <div class="tab-pane" id="tab-memoria">
+          <p class="field-hint" style="margin-top:0; margin-bottom:12px;">
+            Fatos marcantes, promessas, mentiras e consequências registrados automaticamente ao longo da trama (ou adicionados por você) para manter continuidade real.
+          </p>
+          <div id="memoryList"></div>
+          <div class="field-group" style="margin-top:14px;">
+            <label class="field-label">Adicionar Fato Manual à Memória</label>
+            <div style="display:flex; gap:8px;">
+              <input id="newMemoryInput" class="field-input" type="text" placeholder="Ex: Greta escondeu uma chave no forro do casaco." />
+              <button class="btn-gold" style="width:auto; padding:0 16px;" onclick="addManualMemory()">Salvar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Famiglia -->
+        <div class="tab-pane" id="tab-famiglia">
+          <p class="field-hint" style="margin-top:0; margin-bottom:12px;">
+            Personagens secundários controlados pela IA com agendas independentes. Você pode manter os segredos ocultos para surpresa narrativa ou revelá-los aqui.
+          </p>
+          <div style="margin-bottom:12px;">
+            <button class="btn-outline" onclick="toggleSecrets()">Mostrar / Ocultar Segredos dos Secundários</button>
+          </div>
+          <div id="secondaryCharsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Gemini API Modal -->
+  <div class="sheet-backdrop" id="settingsModal" onclick="backdropClose(event, 'settingsModal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Conexão &amp; Sistema</h2>
+        <button class="close-btn" onclick="closeModal('settingsModal')">Fechar</button>
+      </div>
+      <div class="sheet-body">
+        <div class="field-group">
+          <label class="field-label">Chave da API Google Gemini</label>
+          <input id="apiKeyInput" class="field-input" type="password" placeholder="AIzaSy..." autocomplete="off" />
+          <p class="field-hint">
+            Salva apenas localmente no seu iPhone (<code>localStorage</code>). Crie gratuitamente em <strong>aistudio.google.com</strong>.
+          </p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Modelo Gemini</label>
+          <select id="modelSelect" class="field-select">
+            <option value="gemini-3.8-flash">gemini-3.8-flash (Recomendado / Rápido)</option>
+            <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          </select>
+          <div style="margin-top:8px;">
+            <button class="btn-outline" type="button" onclick="testGeminiKey()">Testar Conexão &amp; Verificar Modelos</button>
+          </div>
+          <p class="field-hint" id="testResultText"></p>
+        </div>
+
+        <button class="btn-gold" onclick="saveSettings()">Salvar Configurações</button>
+
+        <hr style="border:none; border-top:1px solid rgba(255,255,255,0.08); margin:20px 0;" />
+
+        <div class="field-group" style="display:flex; gap:8px;">
+          <button class="btn-outline" onclick="exportBackup()">Exportar Backup (.json)</button>
+          <label class="btn-outline" style="text-align:center;">
+            Importar Backup
+            <input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)" />
+          </label>
+        </div>
+
+        <button class="btn-danger" onclick="resetStory()">Reiniciar História do Prólogo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO & ESTADO INICIAL
+    // =========================================================================
+    const STORAGE_KEY = 'eiky_entre_linhas_v1';
+
+    const PHOTO_PRESETS = [
+      {
+        label: 'Noir Clássico',
+        url: 'https://images.unsplash.com/photo-1763570477604-8f70b3ca6d3c?fm=jpg&q=80&w=1080&auto=format&fit=crop'
+      },
+      {
+        label: 'Alfaiataria',
+        url: 'https://images.unsplash.com/photo-1786467470279-ff72a25d640e?fm=jpg&q=80&w=1080&auto=format&fit=crop'
+      },
+      {
+        label: 'Sombra',
+        url: 'https://images.unsplash.com/photo-1559810941-84847828a99f?fm=jpg&q=80&w=1080&auto=format&fit=crop'
+      }
+    ];
+
+    const SECONDARY_CHARACTERS = [
+      {
+        name: 'Don Vittorio Bellini',
+        role: 'Patriarca • Pai de Eiky (64 anos)',
+        publicInfo: 'Sobreviveu a um atentado há três meses. Demonstra fragilidade em público, mas mantém o controle absoluto sobre os conselhos da famiglia.',
+        secret: 'Negocia uma trégua secreta com o grupo rival de Nápoles pelas costas de Eiky e considera usar a presença de Greta como moeda de distração política.'
+      },
+      {
+        name: 'Lorenzo Conti',
+        role: 'Consigliere (47 anos)',
+        publicInfo: 'Sorriso polido, ternos cinza-chumbo e lealdade aparente às finanças da casa. Desconfia de qualquer pessoa fora do círculo de sangue.',
+        secret: 'Está desviando porcentagens das docas de Trieste através de empresas de fachada e teme que documentos ligados à família de Greta exponham a rota.'
+      },
+      {
+        name: 'Matteo Ferraro',
+        role: 'Chefe de Segurança de Eiky (31 anos)',
+        publicInfo: 'Poucas palavras, cicatriz discreta no maxilar, acompanha Eiky desde a adolescência. Leal ao herdeiro acima do próprio Don.',
+        secret: 'Sua irmã mais nova foi pressionada por um promotor antimáfia; às vezes ele omite relatórios de vigilância para ganhar tempo sem trair Eiky diretamente.'
+      },
+      {
+        name: 'Chiara Moretti',
+        role: 'Noiva política de conveniência (27 anos)',
+        publicInfo: 'Herdeira influente de Milão. Elegante, irônica e fria; o casamento com Eiky selaria o domínio bancário no norte da Itália.',
+        secret: 'Mantém contato anônimo com um jornalista investigativo para sabotar o próprio noivado sem perder a herança — e enxerga Greta como peça útil.'
+      }
+    ];
+
+    const INITIAL_PROLOGUE =
+      `*A chuva fina desenha trilhas lentas nos vitrais altos do Palazzo Bellini, em Milão. Dentro do escritório privado, a única iluminação vem do abajur de latão sobre a mesa de mogno e do brilho alaranjado de um cinzeiro de cristal. O cheiro de cedro, café espresso frio e tabaco caro paira no ar.*\n\n` +
+      `*Eiky está de pé diante da janela, os ombros retos sob o paletó preto perfeitamente ajustado. Quando a porta pesada se fecha atrás de você, ele não se vira de imediato. Apenas desliza os dedos pelo punho esquerdo da camisa — onde a borda discreta de uma tatuagem em tinta negra desaparece sob o tecido — antes de finalmente encará-la. Seus olhos escuros percorrem o ambiente e param em você sem pressa, avaliando postura, respiração e intenção.*\n\n` +
+      `*Sobre a mesa, há um envelope lacrado e duas taças intocadas. Matteo permanece do lado de fora, visível apenas pela sombra sob a fresta da porta.*\n\n` +
+      `— “Me disseram que você pediu para falar comigo sem testemunhas.” *A voz dele é baixa, grave, sem qualquer traço de cordialidade ensaiada. Ele dá dois passos até a cadeira, mas não se senta ainda.* — “Você tem cinco minutos antes que Lorenzo suba com os contratos do porto. Não desperdice o meu tempo com rodeios, Greta.”`;
+
+    function getDefaultState() {
+      return {
+        apiKey: '',
+        model: 'gemini-3.8-flash',
+        photoUrl: PHOTO_PRESETS[0].url,
+        greta: {
+          name: 'Greta',
+          appearance: 'Olhar atento, postura firme apesar da tensão; estilo discreto e elegante.',
+          backstory: 'Chegou ao Palazzo Bellini em Milão carregando um assunto inacabado que envolve sua família e os negócios dos Bellini.'
+        },
+        world: {
+          scene: 'Milão • Escritório Privado do Palazzo Bellini (23h40)',
+          eikyMood: 'Calculista, distante e desconfiado',
+          tension: 68,
+          trust: 18,
+          activeCharacters: ['Eiky Bellini', 'Matteo Ferraro (do lado de fora)'],
+          memories: [
+            'Greta solicitou uma audiência a sós com Eiky à noite no Palazzo Bellini.',
+            'Eiky estipulou cinco minutos antes da chegada de Lorenzo Conti com contratos do porto.'
+          ]
+        },
+        messages: [
+          {
+            id: 'msg-prologue',
+            role: 'model',
+            text: INITIAL_PROLOGUE,
+            timestamp: formatTimeNow()
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let isGenerating = false;
+    let secretsVisible = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          greta: { ...def.greta, ...(parsed.greta || {}) },
+          world: { ...def.world, ...(parsed.world || {}) },
+          messages: Array.isArray(parsed.messages) && parsed.messages.length ? parsed.messages : def.messages
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Armazenamento cheio. Tente uma foto menor.');
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO E UI
+    // =========================================================================
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatNarrativeHtml(rawText) {
+      const safe = escapeHtml(rawText.trim());
+      const paragraphs = safe.split(/\n{2,}/);
+      return paragraphs.map(p => {
+        let html = p
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>')
+          .replace(/(^|\s)(—\s*[“"].+?[”"]|[“"].+?[”"])/g, '$1<span class="dialogue-line">$2</span>')
+          .replace(/\n/g, '<br>');
+        return `<p>${html}</p>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      // Photos
+      const photo = state.photoUrl || PHOTO_PRESETS[0].url;
+      document.getElementById('headerAvatar').src = photo;
+      document.getElementById('heroPhoto').src = photo;
+
+      // Scene & Indicators
+      document.getElementById('headerScene').textContent = state.world.scene;
+      document.getElementById('dossierSceneText').textContent = state.world.scene;
+      document.getElementById('dossierMoodText').textContent = `Postura de Eiky: ${state.world.eikyMood}`;
+      document.getElementById('tensionVal').textContent = `${state.world.tension}%`;
+      document.getElementById('tensionBar').style.width = `${state.world.tension}%`;
+      document.getElementById('trustVal').textContent = `${state.world.trust}%`;
+      document.getElementById('trustBar').style.width = `${state.world.trust}%`;
+
+      // API Banner
+      const hasKey = Boolean(state.apiKey && state.apiKey.trim());
+      document.getElementById('apiBanner').classList.toggle('hidden', hasKey);
+      document.getElementById('apiDotAlert').classList.toggle('visible', !hasKey);
+
+      // Messages
+      const container = document.getElementById('messagesContainer');
+      container.innerHTML = '';
+
+      state.messages.forEach((msg, index) => {
+        const isLastAi = msg.role === 'model' && index === state.messages.length - 1;
+        const row = document.createElement('div');
+        row.className = `msg-row ${msg.role === 'user' ? 'user' : 'ai'}`;
+
+        const senderLabel = msg.role === 'user' ? (state.greta.name || 'Greta') : 'Eiky & Narrativa';
+        row.innerHTML = `
+          <div class="msg-sender">${escapeHtml(senderLabel)}</div>
+          <div class="msg-bubble">${formatNarrativeHtml(msg.text)}</div>
+          <div class="msg-footer">
+            <span>${escapeHtml(msg.timestamp || '')}</span>
+            ${isLastAi && index > 0 ? `<button class="msg-action-btn" onclick="regenerateLast()">↻ Regenerar cena</button>` : ''}
+            ${index > 0 ? `<button class="msg-action-btn" onclick="deleteFromIndex(${index})">✕ Apagar</button>` : ''}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      renderPresets();
+      renderMemoryList();
+      renderSecondaryChars();
+      scrollToBottom();
+    }
+
+    function scrollToBottom() {
+      const feed = document.getElementById('chatFeed');
+      requestAnimationFrame(() => {
+        feed.scrollTop = feed.scrollHeight;
+      });
+    }
+
+    function renderPresets() {
+      const box = document.getElementById('photoPresets');
+      box.innerHTML = '';
+      PHOTO_PRESETS.forEach(p => {
+        const div = document.createElement('div');
+        div.className = `preset-thumb ${state.photoUrl === p.url ? 'selected' : ''}`;
+        div.onclick = () => {
+          state.photoUrl = p.url;
+          saveState();
+          renderAll();
+          showToast(`Retrato "${p.label}" selecionado`);
+        };
+        div.innerHTML = `<img src="${p.url}" alt="${p.label}" />`;
+        box.appendChild(div);
+      });
+    }
+
+    function renderMemoryList() {
+      const box = document.getElementById('memoryList');
+      if (!state.world.memories.length) {
+        box.innerHTML = '<p class="field-hint">Nenhum fato registrado ainda.</p>';
+        return;
+      }
+      box.innerHTML = state.world.memories.map((mem, idx) => `
+        <div class="memory-item">
+          <span>${escapeHtml(mem)}</span>
+          <button class="memory-del" title="Remover" onclick="removeMemory(${idx})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function renderSecondaryChars() {
+      const box = document.getElementById('secondaryCharsList');
+      box.innerHTML = SECONDARY_CHARACTERS.map(c => `
+        <div class="card-box">
+          <h4>${escapeHtml(c.name)}</h4>
+          <span class="role-tag">${escapeHtml(c.role)}</span>
+          <p>${escapeHtml(c.publicInfo)}</p>
+          <div class="secret-box ${secretsVisible ? 'revealed' : ''}">
+            <strong>Segredo Oculto:</strong> ${escapeHtml(c.secret)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // MOTOR DE ROLEPLAY & MEMÓRIA (GEMINI API)
+    // =========================================================================
+    function buildSystemPrompt() {
+      const memoriesText = state.world.memories.length
+        ? state.world.memories.map((m, i) => `${i + 1}. ${m}`).join('\n')
+        : 'Nenhum evento anterior além do encontro inicial.';
+
+      const secondaryText = SECONDARY_CHARACTERS.map(c =>
+        `- ${c.name} (${c.role}): Público: ${c.publicInfo} | Segredo e Objetivo próprio: ${c.secret}`
+      ).join('\n');
+
+      return `Você é o Diretor Narrativo e interpreta EIKY BELLINI, os personagens secundários e o ambiente em um roleplay literário sofisticado de máfia italiana chamado "Eiky — Entre Linhas". Idioma obrigatório: Português Brasileiro (pt-BR), tom cinematográfico, sombrio, elegante e adulto.
+
+=== REGRAS INVIOLÁVEIS ===
+1. CONTROLE EXCLUSIVO DE GRETA: A usuária controla 100% de Greta (suas falas, pensamentos, sentimentos, expressões internas e decisões). Você NUNCA deve escrever ações, falas, pensamentos ou conclusões emocionais em nome de Greta. Reaja apenas ao que Greta já disse ou fez.
+2. PERSONALIDADE REALISTA DE EIKY (29 anos, herdeiro da Famiglia Bellini):
+   - Reservado, sério, orgulhoso, observador, pragmático e emocionalmente difícil de interpretar.
+   - Aparência: italiano de 29 anos, cabelos escuros, alfaiataria escura impecável, tatuagens discretas sob a roupa (ex: algarismos romanos na clavícula e traço fino no antebraço, visíveis apenas raramente).
+   - NÃO concorde sempre com Greta. Questione, confronte contradições, imponha limites e mantenha desconfiança realista.
+   - NÃO demonstre amor, fascínio romântico ou vulnerabilidade instantânea. Qualquer respeito ou aproximação deve surgir de forma lenta, tensa e conquistada através das consequências.
+   - Tenha INICIATIVA própria: Eiky tem agenda, compromissos, suspeitas, impaciência e toma decisões independentes (pode mudar o rumo da conversa, chamar Matteo, encerrar uma reunião, testar Greta com uma pergunta desconfortável ou silêncio calculado).
+3. CONTINUIDADE & CONSEQUÊNCIAS:
+   - Tudo tem peso. Mentiras podem ser investigadas depois por Lorenzo ou Matteo; acordos e gestos mudam a confiança.
+   - Personagens secundários aparecem de forma orgânica quando faz sentido para a trama, seguindo seus próprios interesses e segredos.
+
+=== FICHA DE GRETA (REFERÊNCIA DA USUÁRIA) ===
+Nome/Idade: ${state.greta.name}
+Aparência/Presença: ${state.greta.appearance}
+Contexto/Posição: ${state.greta.backstory}
+
+=== PERSONAGENS SECUNDÁRIOS (ATIVOS NO MUNDO) ===
+${secondaryText}
+
+=== ESTADO ATUAL E MEMÓRIA DOS ACONTECIMENTOS ===
+Cena atual: ${state.world.scene}
+Postura atual de Eiky: ${state.world.eikyMood}
+Tensão atual: ${state.world.tension}/100 | Confiança em Greta: ${state.world.trust}/100
+Fatos memoráveis até agora:
+${memoriesText}
+
+=== FORMATO DA RESPOSTA ===
+- Escreva em terceira pessoa do presente, usando *itálico* para ações/ambiente/linguagem corporal e — “aspas” para falas.
+- Tamanho equilibrado para leitura confortável no celular (2 a 4 parágrafos bem escritos, ricos em subtexto).
+- Ao FINAL absoluto da resposta, inclua um bloco técnico oculto <cronica> com JSON válido em uma linha para atualizar a memória do app (sem comentários fora do JSON):
+<cronica>{"cena":"Local e hora atualizada","humor_eiky":"2 a 4 palavras","tensao":65,"confianca":20,"novo_fato":"frase curta resumindo um acontecimento importante ou consequência desta cena, ou string vazia se nada mudou"}</cronica>`;
+    }
+
+    function buildConversationContents() {
+      // Garante alternância estrita user -> model começando por user
+      const recent = state.messages.slice(-24);
+      const contents = [];
+
+      recent.forEach(msg => {
+        const role = msg.role === 'user' ? 'user' : 'model';
+        if (contents.length === 0 && role === 'model') {
+          contents.push({
+            role: 'user',
+            parts: [{ text: '[Início da narrativa. Apresente a cena inicial de Eiky aguardando Greta.]' }]
+          });
+        }
+        if (contents.length > 0 && contents[contents.length - 1].role === role) {
+          contents[contents.length - 1].parts[0].text += '\n\n' + msg.text;
+        } else {
+          contents.push({
+            role,
+            parts: [{ text: msg.text }]
+          });
+        }
+      });
+
+      return contents;
+    }
+
+    function parseAndApplyChronicle(rawText) {
+      let cleanText = rawText;
+      const match = rawText.match(/<cronica>([\s\S]*?)(?:<\/cronica>|$)/i);
+
+      if (match) {
+        cleanText = rawText.replace(/<cronica>[\s\S]*?(?:<\/cronica>|$)/i, '').trim();
+        try {
+          const jsonStr = match[1].trim().replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          const data = JSON.parse(jsonStr);
+
+          if (data.cena && typeof data.cena === 'string') {
+            state.world.scene = data.cena.slice(0, 90);
+          }
+          if (data.humor_eiky && typeof data.humor_eiky === 'string') {
+            state.world.eikyMood = data.humor_eiky.slice(0, 60);
+          }
+          if (typeof data.tensao === 'number') {
+            state.world.tension = Math.max(0, Math.min(100, Math.round(data.tensao)));
+          }
+          if (typeof data.confianca === 'number') {
+            state.world.trust = Math.max(0, Math.min(100, Math.round(data.confianca)));
+          }
+          if (data.novo_fato && typeof data.novo_fato === 'string' && data.novo_fato.trim().length > 4) {
+            const fact = data.novo_fato.trim();
+            if (!state.world.memories.includes(fact)) {
+              state.world.memories.push(fact);
+              if (state.world.memories.length > 35) {
+                state.world.memories = state.world.memories.slice(-35);
+              }
+            }
+          }
+        } catch (err) {
+          console.warn('Falha ao interpretar bloco cronica:', err);
+        }
+      }
+
+      return cleanText;
+    }
+
+    async function callGeminiAPI() {
+      const apiKey = (state.apiKey || '').trim();
+      if (!apiKey) {
+        openSettings();
+        throw new Error('Insira sua chave da API Gemini nas configurações.');
+      }
+
+      const model = state.model || 'gemini-3.8-flash';
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+      const payload = {
+        system_instruction: {
+          parts: [{ text: buildSystemPrompt() }]
+        },
+        contents: buildConversationContents(),
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_ONLY_HIGH' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_ONLY_HIGH' }
+        ]
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        const msg = data?.error?.message || `Erro HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+
+      const candidate = data?.candidates?.[0];
+      const parts = candidate?.content?.parts || [];
+      const text = parts.map(p => p.text || '').join('').trim();
+
+      if (!text) {
+        throw new Error('A resposta do modelo veio vazia. Tente reformular ou regenerar.');
+      }
+
+      return parseAndApplyChronicle(text);
+    }
+
+    // =========================================================================
+    // AÇÕES DO CHAT
+    // =========================================================================
+    async function handleSend() {
+      if (isGenerating) return;
+
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (!state.apiKey) {
+        showToast('Conecte sua API Key do Gemini primeiro');
+        openSettings();
+        return;
+      }
+
+      state.messages.push({
+        id: 'msg-' + Date.now(),
+        role: 'user',
+        text,
+        timestamp: formatTimeNow()
+      });
+
+      input.value = '';
+      autoResizeInput(input);
+      saveState();
+      renderAll();
+
+      await triggerAiResponse();
+    }
+
+    async function triggerAiResponse() {
+      isGenerating = true;
+      document.getElementById('sendBtn').disabled = true;
+      document.getElementById('typingIndicator').classList.add('visible');
+      scrollToBottom();
+
+      try {
+        const replyText = await callGeminiAPI();
+        state.messages.push({
+          id: 'msg-' + Date.now(),
+          role: 'model',
+          text: replyText,
+          timestamp: formatTimeNow()
+        });
+        saveState();
+        renderAll();
+      } catch (err) {
+        showToast('Erro: ' + err.message);
+        console.error(err);
+      } finally {
+        isGenerating = false;
+        document.getElementById('sendBtn').disabled = false;
+        document.getElementById('typingIndicator').classList.remove('visible');
+        scrollToBottom();
+      }
+    }
+
+    async function regenerateLast() {
+      if (isGenerating || state.messages.length < 2) return;
+      const last = state.messages[state.messages.length - 1];
+      if (last.role === 'model') {
+        state.messages.pop();
+        saveState();
+        renderAll();
+        await triggerAiResponse();
+      }
+    }
+
+    function deleteFromIndex(idx) {
+      if (isGenerating || idx <= 0) return;
+      if (!confirm('Apagar esta mensagem e as seguintes da conversa?')) return;
+      state.messages = state.messages.slice(0, idx);
+      saveState();
+      renderAll();
+    }
+
+    function autoResizeInput(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 130) + 'px';
+    }
+
+    function insertWrapper(prefix, suffix) {
+      const el = document.getElementById('userInput');
+      const start = el.selectionStart || 0;
+      const end = el.selectionEnd || 0;
+      const val = el.value;
+      const selected = val.slice(start, end);
+      el.value = val.slice(0, start) + prefix + selected + suffix + val.slice(end);
+      el.focus();
+      const cursorPos = start + prefix.length + selected.length;
+      el.setSelectionRange(cursorPos, cursorPos);
+      autoResizeInput(el);
+    }
+
+    // =========================================================================
+    // MODAIS, PERFIL, MEMÓRIA & CONFIGURAÇÕES
+    // =========================================================================
+    function openDossier(tabName) {
+      document.getElementById('gretaName').value = state.greta.name;
+      document.getElementById('gretaAppearance').value = state.greta.appearance;
+      document.getElementById('gretaBackstory').value = state.greta.backstory;
+      switchTab(tabName || 'eiky');
+      document.getElementById('dossierModal').classList.add('open');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('#dossierModal .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('#dossierModal .tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === `tab-${tabName}`);
+      });
+    }
+
+    function openSettings() {
+      document.getElementById('apiKeyInput').value = state.apiKey || '';
+      const select = document.getElementById('modelSelect');
+      if ([...select.options].some(o => o.value === state.model)) {
+        select.value = state.model;
+      }
+      document.getElementById('testResultText').textContent = '';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function saveGretaProfile() {
+      state.greta.name = document.getElementById('gretaName').value.trim() || 'Greta';
+      state.greta.appearance = document.getElementById('gretaAppearance').value.trim();
+      state.greta.backstory = document.getElementById('gretaBackstory').value.trim();
+      saveState();
+      renderAll();
+      showToast('Ficha de Greta atualizada');
+    }
+
+    function addManualMemory() {
+      const inp = document.getElementById('newMemoryInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      state.world.memories.push(val);
+      inp.value = '';
+      saveState();
+      renderMemoryList();
+      showToast('Fato salvo na memória');
+    }
+
+    function removeMemory(idx) {
+      state.world.memories.splice(idx, 1);
+      saveState();
+      renderMemoryList();
+    }
+
+    function toggleSecrets() {
+      secretsVisible = !secretsVisible;
+      renderSecondaryChars();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          state.photoUrl = canvas.toDataURL('image/jpeg', 0.82);
+          saveState();
+          renderAll();
+          showToast('Fotografia atualizada');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveSettings() {
+      state.apiKey = document.getElementById('apiKeyInput').value.trim();
+      state.model = document.getElementById('modelSelect').value;
+      saveState();
+      renderAll();
+      closeModal('settingsModal');
+      showToast('Configurações salvas');
+    }
+
+    async function testGeminiKey() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      const out = document.getElementById('testResultText');
+      if (!key) {
+        out.textContent = 'Cole uma chave antes de testar.';
+        return;
+      }
+      out.textContent = 'Verificando modelos disponíveis na sua chave...';
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+
+        const usable = (data.models || [])
+          .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && m.name.includes('gemini'))
+          .map(m => m.name.replace('models/', ''));
+
+        if (usable.length) {
+          const select = document.getElementById('modelSelect');
+          // Atualiza lista se houver modelos novos
+          const existing = new Set([...select.options].map(o => o.value));
+          usable.slice(0, 12).forEach(m => {
+            if (!existing.has(m)) {
+              const opt = document.createElement('option');
+              opt.value = m;
+              opt.textContent = m;
+              select.appendChild(opt);
+            }
+          });
+          if (!usable.includes(select.value)) {
+            const preferred = usable.find(m => m.includes('flash')) || usable[0];
+            select.value = preferred;
+          }
+          out.textContent = `Conexão ativa! ${usable.length} modelos disponíveis (selecionado: ${select.value}).`;
+        } else {
+          out.textContent = 'Chave válida, mas nenhum modelo generateContent foi listado.';
+        }
+      } catch (err) {
+        out.textContent = 'Falha ao conectar: ' + err.message;
+      }
+    }
+
+    function exportBackup() {
+      const cleanCopy = { ...state, apiKey: '' }; // Não exporta a API key por segurança
+      const blob = new Blob([JSON.stringify(cleanCopy, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `eiky-entre-linhas-backup.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          const currentKey = state.apiKey;
+          state = { ...getDefaultState(), ...imported, apiKey: currentKey || imported.apiKey || '' };
+          saveState();
+          renderAll();
+          closeModal('settingsModal');
+          showToast('História restaurada com sucesso');
+        } catch {
+          showToast('Arquivo de backup inválido');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetStory() {
+      if (!confirm('Isso apagará todo o histórico e memória atual para recomeçar do prólogo. Continuar?')) return;
+      const keepKey = state.apiKey;
+      const keepModel = state.model;
+      const keepPhoto = state.photoUrl;
+      const keepGreta = state.greta;
+      state = getDefaultState();
+      state.apiKey = keepKey;
+      state.model = keepModel;
+      state.photoUrl = keepPhoto;
+      state.greta = keepGreta;
+      saveState();
+      renderAll();
+      closeModal('settingsModal');
+      showToast('Prólogo reiniciado');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // Enter no desktop envia; no iPhone o botão dedicado envia e Enter quebra linha
+    document.getElementById('userInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && window.innerWidth > 768) {
+        e.preventDefault();
+        handleSend();
+      }
+    });
+
+    // Inicializa
+    renderAll();
+  </script>
+</body>
+</html>
